@@ -1,19 +1,25 @@
 "use strict";
-// Wavelength spectrum cards: each entry is "Left concept|Right concept".
+// Spectrum cards. Each entry is "Left idea|Right idea".
+// Cards in the game are two-sided, so every draw uses two of these.
 const SPECTRA = [
-  "Cold|Hot", "Bad|Good", "Underrated|Overrated", "Useless|Useful", "Rough|Smooth",
-  "Boring|Exciting", "Quiet|Loud", "Cheap|Expensive", "Dangerous|Safe", "Ugly|Beautiful",
-  "Dry|Wet", "Weird|Normal", "Slow|Fast", "Weak|Strong", "Soft|Hard",
-  "Old|New", "Healthy|Unhealthy", "Sweet|Sour", "Small|Huge", "Easy|Difficult",
-  "Messy|Tidy", "Rare|Common", "Light|Heavy", "Mainstream|Niche", "Hated|Loved",
-  "Round|Pointy", "Sad|Happy", "Introvert|Extrovert", "Casual|Formal", "Lazy|Hardworking",
-  "Cute|Terrifying", "Childish|Mature", "Fashionable|Outdated", "Forgettable|Memorable", "Sleepy|Energetic",
-  "Natural|Artificial", "Wild|Tame", "Bland|Spicy", "Minor Crime|Major Crime", "Hero|Villain",
-  "Bad Gift|Good Gift", "Bad Habit|Good Habit", "Silly|Serious", "Sunrise|Sunset", "Winter Activity|Summer Activity",
-  "Worst Pizza Topping|Best Pizza Topping", "Fantasy|Reality", "Public|Private", "Ordinary Job|Dream Job", "Needs Luck|Needs Skill",
-  "Breakfast Food|Dinner Food", "Trash|Treasure", "Short Movie|Long Movie", "Ancient|Futuristic", "Prey|Predator",
-  "Relaxing|Stressful", "Bad Superpower|Good Superpower", "Hard to Spell|Easy to Spell", "Solo Activity|Group Activity", "Overdressed|Underdressed",
-  "Plain|Fancy", "Polite|Rude", "Cringe|Cool", "Savory|Sweet", "Dull|Sharp",
-  "Low Effort|High Effort", "Mild|Extreme", "Indoors|Outdoors", "Harmless|Harmful", "Nostalgic|Trendy",
-  "Gross|Delicious", "Secret|Famous", "Temporary|Permanent", "Awkward|Smooth Talker", "Lucky|Unlucky"
+  "Cold|Hot", "Underrated|Overrated", "Useless in an emergency|Useful in an emergency", "Rough|Smooth", "Boring hobby|Exciting hobby",
+  "Quiet place|Loud place", "Waste of money|Worth every penny", "Feels dangerous|Is dangerous", "Ugly animal|Beautiful animal", "Dry food|Wet food",
+  "Normal|Weird", "Slow|Fast", "Weak smell|Strong smell", "Soft|Hard", "Will be gone in 10 years|Will outlive us all",
+  "Unhealthy|Healthy", "Sweet|Sour", "Tiny|Enormous", "Easy to learn|Hard to learn", "Messy to eat|Clean to eat",
+  "Rare|Common", "Light|Heavy", "Niche|Mainstream", "Hated|Loved", "Round|Pointy",
+  "Sad song|Happy song", "Job for an introvert|Job for an extrovert", "Casual|Formal", "Takes no effort|Takes huge effort", "Cute|Terrifying",
+  "For kids|For adults", "Out of style|In style", "Forgettable|Unforgettable", "Makes you sleepy|Wakes you up", "Natural|Artificial",
+  "Bad pet|Great pet", "Bland|Spicy", "Petty crime|Serious crime", "Villain|Hero", "Terrible gift|Perfect gift",
+  "Bad habit|Good habit", "Silly|Serious", "Morning activity|Night activity", "Winter|Summer", "Wrong on a pizza|Right on a pizza",
+  "Fantasy|Sci-fi", "Keep it private|Tell everyone", "Dull job|Dream job", "Pure luck|Pure skill", "Breakfast food|Dinner food",
+  "Trash|Treasure", "Too short|Too long", "Ancient|Futuristic", "Prey|Predator", "Relaxing|Stressful",
+  "Bad superpower|Amazing superpower", "Easy to spell|Hard to spell", "Better alone|Better in a group", "Plain|Fancy", "Rude|Polite",
+  "Cringe|Cool", "Snack|Meal", "Blunt|Sharp", "Indoors|Outdoors", "Harmless|Deadly",
+  "Bad first date|Great first date", "Disgusting|Delicious", "Secret|Famous", "Temporary|Permanent", "Unlucky|Lucky",
+  "Guilty pleasure|Proudly enjoyed", "Bad movie|Great movie", "Not a sport|Definitely a sport", "Not a sandwich|Definitely a sandwich", "Hard to pronounce|Easy to pronounce",
+  "Cheap|Expensive", "Dog person|Cat person", "City|Countryside", "Low quality|High quality", "Good advice|Terrible advice",
+  "Bad roommate|Ideal roommate", "Unethical|Ethical", "Needs an apology|Needs a thank you", "Inflexible|Flexible", "Straight|Curvy",
+  "Dark|Bright", "Book was better|Film was better", "Nobody owns one|Everyone owns one", "Hard to find|Hard to miss", "Unpopular opinion|Popular opinion",
+  "Old-fashioned|Modern", "Bad thing to shout|Good thing to shout", "Low stakes|High stakes", "Quick chore|Endless chore", "Boring superhero|Epic superhero",
+  "Bad smell|Lovely smell", "Awkward silence|Comfortable silence", "Unnecessary|Essential", "Worst day of the year|Best day of the year", "Overpriced|Bargain"
 ];

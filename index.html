@@ -5,304 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#ff2d2d">
+<meta name="theme-color" content="#ef4a32">
 <title>Wavelength</title>
-<meta name="description" content="Wavelength is a pass-the-phone party game for two teams. The Psychic gives a clue, the team turns the dial, and everyone guesses how close it lands.">
-<style>
-:root { --ink:#0e0e10; --paper:#f5f0e8; --accent:#ff2d2d; --ease:cubic-bezier(.2,.9,.25,1); }
-[data-theme="midnight"] { --ink:#0c0d1f; --paper:#f1ecdf; --accent:#6f5bff; }
-[data-theme="lime"] { --ink:#101010; --paper:#f4f2ea; --accent:#c8f03c; }
-[hidden] { display:none !important; }
-* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html, body { height:100%; margin:0; overflow:hidden; overscroll-behavior:none; }
-body {
-  font-family:-apple-system, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
-  background:var(--ink); color:var(--paper); transition:background .5s var(--ease);
-  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:manipulation;
-}
-body[data-tone="accent"] { background:var(--accent); }
-#app { position:fixed; inset:0; max-width:480px; margin:0 auto; overflow:hidden; overflow:clip; }
-.screen {
-  position:absolute; inset:0; display:flex; flex-direction:column;
-  padding:calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
-  opacity:0; transform:translateY(28px) scale(.97); pointer-events:none; visibility:hidden;
-  transition:opacity .35s var(--ease), transform .5s var(--ease), visibility 0s .5s;
-}
-.screen.active { opacity:1; transform:none; pointer-events:auto; visibility:visible; transition-delay:0s; }
-.screen.active > * { animation:rise .6s var(--ease) both; }
-.screen.active > *:nth-child(2) { animation-delay:.06s; }
-.screen.active > *:nth-child(3) { animation-delay:.12s; }
-.screen.active > *:nth-child(4) { animation-delay:.18s; }
-.screen.active > *:nth-child(5) { animation-delay:.24s; }
-@keyframes rise { from { opacity:0; transform:translateY(18px); } }
-h1, h2, .big { font-weight:900; font-style:italic; letter-spacing:-.04em; line-height:.9; margin:0; text-transform:uppercase; }
-.label { font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; opacity:.6; }
-.spacer { flex:1; }
-button { font:inherit; color:inherit; }
-.btn {
-  appearance:none; border:0; width:100%; padding:18px; border-radius:999px;
-  font-weight:900; font-size:16px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
-  background:var(--paper); color:var(--ink); transition:transform .15s var(--ease), opacity .3s;
-}
-.btn:active { transform:scale(.96); }
-.btn.hot { background:var(--accent); color:var(--paper); }
-.btn.dark { background:var(--ink); color:var(--paper); }
-.btn.ghost { background:transparent; color:inherit; opacity:.75; padding:14px; }
-.btn[disabled] { opacity:.3; pointer-events:none; }
-.btn.hide { opacity:0; transform:translateY(12px); pointer-events:none; }
-.btn + .btn { margin-top:8px; }
-.quit { align-self:flex-start; background:none; border:0; padding:8px 0; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; opacity:.6; cursor:pointer; }
-:focus-visible { outline:3px solid var(--paper); outline-offset:3px; }
-body[data-tone="accent"] :focus-visible { outline-color:var(--ink); }
-
-/* top bar + scoreboard */
-.top { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:40px; }
-.sb { display:flex; gap:6px; }
-.chip { display:flex; align-items:baseline; gap:8px; padding:7px 14px; border-radius:99px; border:1.5px solid rgba(245,240,232,.22); font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.02em; font-size:14px; transition:background .3s, color .3s, border-color .3s; max-width:150px; }
-.chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.chip b { font-size:20px; line-height:1; }
-.chip.on { background:var(--paper); color:var(--ink); border-color:var(--paper); }
-.chip b.pop { animation:bump .5s var(--ease); }
-@keyframes bump { 40% { transform:scale(1.5); color:var(--accent); } }
-
-/* home */
-#home .ghostword { font-size:30vw; color:transparent; -webkit-text-stroke:1.5px rgba(14,14,16,.28); white-space:nowrap; margin-left:-6px; }
-@media (min-width:480px) { #home .ghostword { font-size:144px; } }
-#home h1 { font-size:clamp(48px, 17vw, 82px); color:var(--ink); }
-#home h1 span { display:block; color:var(--paper); }
-#home p { font-weight:600; font-size:16px; line-height:1.35; max-width:18em; margin:18px 0 0; }
-
-/* setup */
-#setup { padding-bottom:0; }
-#setup h2 { font-size:40px; margin-bottom:6px; }
-.scroll { flex:1; overflow-y:auto; margin:0 -24px; padding:14px 24px 20px; -webkit-overflow-scrolling:touch; }
-.row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; border-bottom:1px solid rgba(245,240,232,.12); }
-.row b { font-size:17px; font-weight:800; display:block; }
-.row small { font-size:13px; opacity:.55; font-weight:500; }
-.name { flex:1; min-width:0; appearance:none; border:0; border-bottom:2px solid rgba(245,240,232,.25); background:transparent; color:var(--paper); font:inherit; font-weight:900; font-style:italic; text-transform:uppercase; font-size:24px; letter-spacing:-.02em; padding:6px 0; border-radius:0; user-select:text; -webkit-user-select:text; }
-.name:focus { outline:0; border-color:var(--accent); }
-.tag { flex:none; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:5px 10px; border-radius:99px; background:rgba(245,240,232,.1); }
-.stepper { display:flex; align-items:center; gap:6px; }
-.stepper button { width:44px; height:44px; border-radius:50%; border:0; background:rgba(245,240,232,.1); color:var(--paper); font-size:24px; font-weight:700; cursor:pointer; transition:transform .15s, background .2s, opacity .2s; }
-.stepper button:active { transform:scale(.88); background:var(--accent); }
-.stepper button[disabled] { opacity:.3; }
-.stepper output { width:52px; text-align:center; font-size:34px; font-weight:900; font-style:italic; display:inline-block; }
-#themes { display:flex; gap:10px; }
-#themes button { width:36px; height:36px; border-radius:50%; border:2px solid transparent; padding:0; cursor:pointer; background:var(--sw); }
-#themes button[aria-pressed="true"] { border-color:var(--paper); }
-.foot { margin:0 -24px; padding:12px 24px calc(20px + env(safe-area-inset-bottom)); background:linear-gradient(transparent, var(--ink) 30%); }
-
-/* dial */
-.dialwrap { width:100%; display:flex; flex-direction:column; align-items:center; }
-.dial { width:100%; max-width:440px; height:auto; display:block; overflow:visible; touch-action:none; }
-.dial .dome { fill:rgba(245,240,232,.1); }
-.dial .z2 { fill:rgba(245,240,232,.3); }
-.dial .z3 { fill:var(--paper); }
-.dial .z4 { fill:var(--accent); }
-.dial .zones { opacity:0; transition:opacity .4s; }
-.dial.showz .zones, .dial.open .zones { opacity:1; }
-.dial .nums text { font-weight:900; font-style:italic; font-size:13px; text-anchor:middle; fill:var(--ink); opacity:0; transition:opacity .5s .5s; }
-.dial .nums text.n4 { fill:var(--paper); }
-.dial.open .nums text, .dial.showz .nums text { opacity:1; }
-.dial .cover { fill:var(--accent); stroke:var(--ink); stroke-width:3; transform-origin:160px 165px; transition:transform .9s var(--ease), opacity .9s; }
-.dial.showz .cover { display:none; }
-.dial.open .cover { transform:scale(.4) translateY(30px); opacity:0; }
-.dial .q { font-weight:900; font-style:italic; font-size:70px; fill:var(--ink); text-anchor:middle; transition:opacity .4s; }
-.dial.open .q, .dial.showz .q { opacity:0; }
-.dial .needle { stroke:var(--paper); stroke-width:5; stroke-linecap:round; }
-.dial .knob { fill:var(--paper); stroke:var(--ink); stroke-width:4; }
-.dial .tick { stroke:var(--ink); stroke-width:3; stroke-linecap:round; }
-.dial .tick.t { stroke:var(--accent); }
-.dial.drag .needle, .dial .needle { transition:none; }
-.dial .ring { fill:none; stroke:var(--paper); stroke-width:2; opacity:.25; }
-.ends { width:100%; max-width:440px; display:flex; justify-content:space-between; gap:12px; margin-top:6px; }
-.ends div { flex:1; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.03em; line-height:.95; font-size:clamp(20px, 6.2vw, 28px); }
-.ends div + div { text-align:right; }
-.ends small { display:block; font-size:11px; letter-spacing:.14em; opacity:.5; font-style:normal; margin-bottom:4px; }
-.fine { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:14px; }
-.fine button { width:52px; height:52px; border-radius:50%; border:0; background:rgba(245,240,232,.1); color:var(--paper); font-size:22px; font-weight:800; cursor:pointer; touch-action:manipulation; }
-.fine button:active { background:var(--accent); transform:scale(.9); }
-.fine span { font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; opacity:.55; width:96px; text-align:center; }
-.hint { font-size:15px; font-weight:500; opacity:.7; line-height:1.4; margin:14px 0 0; }
-.screen h2.t { font-size:clamp(34px, 11vw, 52px); }
-.screen h2.t em { color:var(--accent); font-style:inherit; }
-.mid { flex:1; display:flex; flex-direction:column; justify-content:center; min-height:0; }
-
-/* psychic card */
-#psychic .stage { flex:1; width:100%; min-height:0; display:flex; align-items:center; justify-content:center; margin:8px 0; }
-.card { width:min(80vw, 320px); aspect-ratio:5/7; max-height:100%; position:relative; cursor:pointer; perspective:1200px; }
-.flip { position:absolute; inset:0; transform-style:preserve-3d; transition:transform .7s var(--ease); }
-.card.open .flip { transform:rotateY(180deg); }
-.face { position:absolute; inset:0; border-radius:28px; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center; box-shadow:0 24px 50px rgba(0,0,0,.35); }
-.front { background:var(--paper); color:var(--ink); }
-.front .big { font-size:54px; color:var(--accent); margin:12px 0 4px; }
-.front .tap { position:absolute; bottom:26px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; animation:nudge 1.6s ease-in-out infinite; }
-@keyframes nudge { 50% { transform:translateY(-6px); opacity:.5; } }
-.back { background:var(--ink); color:var(--paper); transform:rotateY(180deg); border:1.5px solid rgba(245,240,232,.2); }
-.back .ends { margin-top:10px; }
-.back .ends div { font-size:clamp(17px, 5.4vw, 24px); }
-.back .label { margin-bottom:14px; color:var(--accent); opacity:1; }
-.swap { margin-top:16px; background:none; border:1.5px solid rgba(245,240,232,.25); border-radius:99px; padding:9px 16px; font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
-.swap:active { background:var(--accent); }
-
-/* predict */
-.sides { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
-.side { appearance:none; border:0; border-radius:28px; padding:28px 10px; background:var(--paper); color:var(--ink); font-weight:900; font-style:italic; font-size:30px; text-transform:uppercase; letter-spacing:-.03em; cursor:pointer; line-height:1; transition:transform .15s var(--ease), background .2s; }
-.side small { display:block; font-size:11px; font-style:normal; letter-spacing:.14em; opacity:.55; margin-top:8px; }
-.side:active { transform:scale(.94); background:var(--accent); color:var(--paper); }
-
-/* reveal */
-#reveal .res { margin-top:18px; opacity:0; transform:translateY(16px); transition:opacity .5s var(--ease), transform .6s var(--ease); }
-#reveal.shown .res { opacity:1; transform:none; }
-.pts { font-size:clamp(70px, 24vw, 110px); font-weight:900; font-style:italic; letter-spacing:-.06em; line-height:.85; color:var(--accent); }
-.pts small { font-size:.28em; letter-spacing:-.02em; color:var(--paper); margin-left:6px; }
-.res .opp { margin-top:10px; font-size:15px; font-weight:700; opacity:.8; line-height:1.4; }
-.res .bonus { display:inline-block; margin-top:12px; padding:8px 16px; border-radius:99px; background:var(--accent); color:var(--paper); font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.01em; font-size:15px; }
-
-/* win */
-#win .big { font-size:clamp(54px, 18vw, 90px); color:var(--ink); }
-#win .big span { display:block; color:var(--paper); }
-#win .final { display:flex; gap:10px; margin-top:22px; }
-#win .final div { flex:1; border-radius:22px; padding:14px 16px; background:var(--ink); color:var(--paper); font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.02em; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-#win .final div b { display:block; font-size:44px; line-height:1; letter-spacing:-.04em; }
-
-/* how to play sheet */
-.sheet { position:absolute; inset:0; background:var(--ink); color:var(--paper); z-index:5; padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; transform:translateY(100%); visibility:hidden; transition:transform .55s var(--ease), visibility 0s .55s; }
-.sheet.open { transform:none; visibility:visible; transition-delay:0s; }
-.sheet h2 { font-size:40px; margin-bottom:10px; }
-.sheet ol { list-style:none; padding:0; margin:0; flex:1; overflow:auto; counter-reset:s; }
-.sheet li { counter-increment:s; padding:14px 0 14px 52px; position:relative; border-bottom:1px solid rgba(245,240,232,.12); font-size:14.5px; line-height:1.4; opacity:.85; }
-.sheet li b { display:block; font-size:18px; font-weight:900; opacity:1; }
-.sheet li::before { content:counter(s); position:absolute; left:0; top:12px; font-size:40px; font-weight:900; font-style:italic; color:var(--accent); line-height:1; }
-.sheet .btn { margin-top:12px; }
-@media (max-height:640px) { .pts { font-size:64px; } .side { padding:20px 10px; } .hint { margin-top:8px; font-size:14px; } }
-@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; transition-delay:0s !important; } }
-</style>
+<meta name="description" content="A pass-the-phone party game for two teams. Spin the wheel, peek behind the screen, give one clue, and see if your team is on your wavelength.">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-screen="home" data-tone="accent">
+<body data-view="home" data-bg="accent">
+<svg id="rings" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
 <main id="app">
+  <!-- one device stays on screen for the whole game; everything else changes around it -->
+  <header id="score">
+    <div class="lanes" id="lanes"></div>
+    <button class="menu" id="menuBtn" aria-label="Menu"><i></i><i></i></button>
+  </header>
 
-  <section class="screen active" id="home" data-tone="accent">
-    <div class="big ghostword" aria-hidden="true">WAVE</div>
-    <div class="spacer"></div>
-    <div>
-      <h1>Wave<span>length</span></h1>
-      <p>Read your teammate's mind. Turn the dial to the hidden target.</p>
-    </div>
-    <div class="spacer"></div>
-    <div>
-      <button class="btn dark" id="resumeBtn" hidden>Resume game</button>
-      <button class="btn dark" data-go="setup" id="startHome">New game</button>
-      <button class="btn ghost" id="howBtn">How to play</button>
-    </div>
-  </section>
+  <h1 id="logo">Wavelength</h1>
 
-  <section class="screen" id="setup" data-tone="ink">
-    <h2>Set up</h2>
-    <div class="scroll">
-      <div class="row"><input class="name" id="n0" maxlength="14" aria-label="Team one name" autocomplete="off"><span class="tag">Goes first</span></div>
-      <div class="row"><input class="name" id="n1" maxlength="14" aria-label="Team two name" autocomplete="off"><span class="tag">Starts on 1</span></div>
-      <div class="row">
-        <div><b>Play to</b><small>Points to win</small></div>
-        <div class="stepper"><button id="minus" aria-label="Lower target">−</button><output id="goal" aria-live="polite">10</output><button id="plus" aria-label="Raise target">+</button></div>
-      </div>
-      <div class="row">
-        <div><b>Colour</b></div>
-        <div id="themes">
-          <button data-theme-id="" aria-label="Ember" style="--sw:#ff2d2d"></button>
-          <button data-theme-id="midnight" aria-label="Midnight" style="--sw:#6f5bff"></button>
-          <button data-theme-id="lime" aria-label="Lime" style="--sw:#c8f03c"></button>
-        </div>
-      </div>
-      <p class="hint">The team going second starts with 1 point to even out the head start. Split up, sit together, and pass the phone around.</p>
-    </div>
-    <div class="foot"><button class="btn hot" id="startBtn">Start game</button></div>
-  </section>
-
-  <section class="screen" id="psychic" data-tone="ink">
-    <div class="top"><button class="quit" data-go="home">Quit</button><div class="sb"></div></div>
-    <div class="label" id="pLabel" style="margin-top:6px"></div>
-    <h2 class="t" id="pTitle" style="margin-top:6px"></h2>
-    <div class="stage">
-      <div class="card" id="card" role="button" tabindex="0" aria-label="Tap to see the secret target">
-        <div class="flip">
-          <div class="face front"><div class="label">Psychic only</div><div class="big">Look<br>away</div><div class="label" style="max-width:12em">Everyone else, eyes closed</div><div class="tap">Psychic: tap to peek</div></div>
-          <div class="face back">
-            <div class="label">Secret target</div>
-            <div class="dialwrap" id="pDial"></div>
-            <button class="swap" id="swapBtn">Swap card</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="btn hot hide" id="hideBtn">Hide &amp; pass on</button>
-  </section>
-
-  <section class="screen" id="guess" data-tone="ink">
-    <div class="top"><button class="quit" data-go="home">Quit</button><div class="sb"></div></div>
-    <div class="mid">
-      <h2 class="t" id="gTitle"></h2>
-      <p class="hint" id="gHint">Psychic: say one clue out loud, then stay silent. Team: debate and drag the dial to where you think the target is.</p>
-      <div class="dialwrap" style="margin-top:22px" id="gDial"></div>
-      <div class="fine"><button id="gl" aria-label="Nudge left">◀</button><span>Fine tune</span><button id="gr" aria-label="Nudge right">▶</button></div>
-    </div>
-    <button class="btn hot" id="lockBtn">Lock in guess</button>
-  </section>
-
-  <section class="screen" id="predict" data-tone="ink">
-    <div class="top"><button class="quit" data-go="home">Quit</button><div class="sb"></div></div>
-    <div class="mid">
-      <div class="label" id="oLabel"></div>
-      <h2 class="t" style="margin-top:8px">Left or <em>right?</em></h2>
-      <p class="hint">Is the hidden target left or right of the dial? Get it right for a point.</p>
-      <div class="dialwrap" style="margin-top:20px" id="oDial"></div>
-      <div class="sides">
-        <button class="side" id="sideL">◀ Left<small>of the dial</small></button>
-        <button class="side" id="sideR">Right ▶<small>of the dial</small></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen" id="reveal" data-tone="ink">
-    <div class="top"><span class="label">Reveal</span><div class="sb"></div></div>
-    <div class="mid">
-      <div class="dialwrap" id="rDial"></div>
-      <div class="res">
-        <div class="pts" id="rPts"></div>
-        <div class="opp" id="rOpp"></div>
-        <div class="bonus" id="rBonus" hidden>Bonus turn</div>
-      </div>
-    </div>
-    <button class="btn hot" id="nextBtn">Next turn</button>
-  </section>
-
-  <section class="screen" id="win" data-tone="accent">
-    <div class="spacer"></div>
-    <div>
-      <div class="label" style="color:var(--ink);opacity:.7">Game over</div>
-      <h1 class="big" id="wName" style="margin-top:10px"></h1>
-      <div class="final" id="wFinal"></div>
-    </div>
-    <div class="spacer"></div>
-    <div>
-      <button class="btn dark" id="againBtn">Play again</button>
-      <button class="btn ghost" data-go="setup">Change setup</button>
-    </div>
-  </section>
-
-  <div class="sheet" id="how" role="dialog" aria-label="How to play">
-    <h2>How to play</h2>
-    <ol>
-      <li><b>Pick a Psychic</b>Teams alternate. One player on the active team is the Psychic. They peek at the secret target on the dial, hidden from everyone else.</li>
-      <li><b>Give one clue</b>The card shows two opposites, like Hot and Cold. Say a single clue that points to where the target sits between them.</li>
-      <li><b>Turn the dial</b>The Psychic stays silent. Teammates debate and drag the dial to where they think the target is.</li>
-      <li><b>Other team predicts</b>Before the reveal, the opponents bet whether the target is left or right of the dial.</li>
-      <li><b>Score it</b>Closer is better: 4, 3 or 2 points. Opponents get 1 point for a correct left/right call, unless the dial hit the 4. A trailing team that scores 4 and is still behind takes a bonus turn.</li>
-    </ol>
-    <button class="btn" id="howClose">Got it</button>
+  <div id="say" aria-live="polite">
+    <p class="who" id="who"></p>
+    <h2 id="title"></h2>
+    <p class="sub" id="sub"></p>
   </div>
+
+  <div id="device">
+    <svg id="wheel" viewBox="0 16 400 352" role="img" aria-label="The Wavelength wheel"></svg>
+    <button id="card" aria-label="Spectrum card"></button>
+  </div>
+
+  <div id="actions"></div>
+
+  <section id="setup" aria-label="Set up teams">
+    <h2>Two teams</h2>
+    <div id="teams"></div>
+    <div class="opt"><span>Play to</span>
+      <div class="step"><button id="less" aria-label="Fewer points">−</button><output id="goal"></output><button id="more" aria-label="More points">+</button></div></div>
+    <div class="opt"><span>Colour</span><div id="hues"></div></div>
+    <button class="btn" id="startBtn">Start game</button>
+    <button class="link" id="backBtn">Back</button>
+  </section>
 </main>
+
+<dialog id="how">
+  <h2>How to play</h2>
+  <p><b>The Psychic</b> spins the wheel, then opens the screen for a private look at the target. They give one clue that sits at that spot between the two ideas on the card.</p>
+  <p><b>Their team</b> talks it over and turns the red dial. The Psychic says nothing and keeps a straight face.</p>
+  <p><b>The other team</b> bets whether the centre of the target is left or right of the dial.</p>
+  <p><b>Open the screen.</b> The dial scores 4 in the centre, then 3, then 2. A correct left or right bet scores 1, unless the dial hit the 4.</p>
+  <p><b>Catching up.</b> Score a 4 and still trail, and your team goes again. If teams tie at the finish, each takes one more turn.</p>
+  <p><b>Good clues</b> are a single idea. For Cold to Hot, “a cup of tea left on the desk” works. Numbers, and words from the card, don't.</p>
+  <button class="btn" data-close>Got it</button>
+</dialog>
+<dialog id="menu">
+  <h2>Paused</h2>
+  <button class="btn" data-close>Keep playing</button>
+  <button class="btn line" id="menuHow">How to play</button>
+  <button class="btn line" id="menuQuit">Leave game</button>
+  <p class="small">Your game is saved on this phone.</p>
+</dialog>
+
 <script src="spectra.js"></script>
 <script src="app.js"></script>
 </body>
