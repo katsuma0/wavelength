@@ -7,62 +7,44 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ef4a32">
 <title>Wavelength</title>
-<meta name="description" content="A pass-the-phone party game for two teams. Spin the wheel, peek behind the screen, give one clue, and see if your team is on your wavelength.">
+<meta name="description" content="The Wavelength wheel on one phone. Peek at the target, give a clue, turn the pin and reveal.">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-view="home" data-bg="accent">
+<body data-bg="accent">
 <svg id="rings" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
 <main id="app">
-  <!-- one device stays on screen for the whole game; everything else changes around it -->
-  <header id="score">
-    <div class="lanes" id="lanes"></div>
+  <header>
+    <h1>Wavelength</h1>
     <button class="menu" id="menuBtn" aria-label="Menu"><i></i><i></i></button>
   </header>
-
-  <h1 id="logo">Wavelength</h1>
-
   <div id="say" aria-live="polite">
-    <p class="who" id="who"></p>
     <h2 id="title"></h2>
-    <p class="sub" id="sub"></p>
+    <p id="sub"></p>
   </div>
-
   <div id="device">
     <svg id="wheel" viewBox="0 16 400 352" role="img" aria-label="The Wavelength wheel"></svg>
-    <button id="card" aria-label="Spectrum card"></button>
+    <div id="card"></div>
   </div>
-
-  <div id="actions"></div>
-
-  <section id="setup" aria-label="Set up teams">
-    <h2>Two teams</h2>
-    <div id="teams"></div>
-    <div class="opt"><span>Play to</span>
-      <div class="step"><button id="less" aria-label="Fewer points">−</button><output id="goal"></output><button id="more" aria-label="More points">+</button></div></div>
-    <div class="opt"><span>Colour</span><div id="hues"></div></div>
-    <button class="btn" id="startBtn">Start game</button>
-    <button class="link" id="backBtn">Back</button>
-  </section>
+  <div id="actions">
+    <div class="pair" data-on="look">
+      <button class="btn" id="lookBtn">Hold to look</button>
+      <button class="btn line" id="passBtn">Pass it on</button>
+    </div>
+    <button class="btn" id="revealBtn" data-on="guess">Reveal</button>
+    <button class="btn" id="nextBtn" data-on="shown">Next round</button>
+    <button class="link" id="skipBtn" data-on="look guess">Skip round</button>
+  </div>
 </main>
 
-<dialog id="how">
-  <h2>How to play</h2>
-  <p><b>The Psychic</b> spins the wheel, then opens the screen for a private look at the target. They give one clue that sits at that spot between the two ideas on the card.</p>
-  <p><b>Their team</b> talks it over and turns the red dial. The Psychic says nothing and keeps a straight face.</p>
-  <p><b>The other team</b> bets whether the centre of the target is left or right of the dial.</p>
-  <p><b>Open the screen.</b> The dial scores 4 in the centre, then 3, then 2. A correct left or right bet scores 1, unless the dial hit the 4.</p>
-  <p><b>Catching up.</b> Score a 4 and still trail, and your team goes again. If teams tie at the finish, each takes one more turn.</p>
-  <p><b>Good clues</b> are a single idea. For Cold to Hot, “a cup of tea left on the desk” works. Numbers, and words from the card, don't.</p>
-  <button class="btn" data-close>Got it</button>
-</dialog>
 <dialog id="menu">
-  <h2>Paused</h2>
-  <button class="btn" data-close>Keep playing</button>
-  <button class="btn line" id="menuHow">How to play</button>
-  <button class="btn line" id="menuQuit">Leave game</button>
-  <p class="small">Your game is saved on this phone.</p>
+  <h2>How to play</h2>
+  <p><b>Look.</b> One player holds the button for a private look at the target, thinks of a clue that sits at that spot between the two ideas, and passes the phone on.</p>
+  <p><b>Turn.</b> Everyone else talks it over and drags the pin to where the clue lands.</p>
+  <p><b>Reveal.</b> The closer the pin is to the middle of the target, the more it's worth: 4, 3 or 2.</p>
+  <div class="opt"><span>Colour</span><div id="hues"></div></div>
+  <button class="btn" id="closeBtn">Got it</button>
 </dialog>
 
 <script src="spectra.js"></script>

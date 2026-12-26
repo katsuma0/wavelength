@@ -1,6 +1,5 @@
 "use strict";
-// Spectrum cards. Each entry is "Left idea|Right idea".
-// Cards in the game are two-sided, so every draw uses two of these.
+// The prompts. Each entry is "Left idea|Right idea".
 const SPECTRA = [
   "Cold|Hot", "Underrated|Overrated", "Useless in an emergency|Useful in an emergency", "Rough|Smooth", "Boring hobby|Exciting hobby",
   "Quiet place|Loud place", "Waste of money|Worth every penny", "Feels dangerous|Is dangerous", "Ugly animal|Beautiful animal", "Dry food|Wet food",
